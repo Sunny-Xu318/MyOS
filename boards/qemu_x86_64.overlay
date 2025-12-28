@@ -1,0 +1,53 @@
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+	uhc0: uhc {
+		compatible = "zephyr,uhc-virtual";
+		status = "okay";
+
+		udc0: udc {
+			compatible = "zephyr,udc-virtual";
+			status = "okay";
+			num-bidir-endpoints = <2>;
+			maximum-speed = "full-speed";
+		};
+	};
+
+	gpio0: gpio {
+		compatible = "zephyr,gpio-emul";
+		gpio-controller;
+		#gpio-cells = <2>;
+		ngpios = <8>;
+		status = "okay";
+	};
+
+	leds {
+		compatible = "gpio-leds";
+		led0: led_0 {
+			gpios = <&gpio0 0 GPIO_ACTIVE_HIGH>;
+			label = "LED0";
+		};
+	};
+
+	buttons {
+		compatible = "gpio-keys";
+		button0: button_0 {
+			gpios = <&gpio0 1 GPIO_ACTIVE_LOW>;
+			label = "BTN0";
+		};
+	};
+
+	msc_ram_disk: ram_disk@800000 {
+		compatible = "zephyr,ram-disk";
+		reg = <0x00800000 0x00100000>; /* 1 MiB @ 8 MiB */
+		disk-name = "RAM";
+		sector-size = <512>;
+		sector-count = <2048>; /* 1 MiB */
+		status = "okay";
+	};
+
+	aliases {
+		led0 = &led0;
+		sw0 = &button0;
+	};
+};

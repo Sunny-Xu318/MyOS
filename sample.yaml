@@ -1,0 +1,10 @@
+sample:
+  name: MyOS
+tests:
+  sample.myos:
+    platform_allow:
+      - qemu_x86_64
+    harness: console
+    harness_config:
+      type: one_line
+      regex: "Contest baseline: hello"
